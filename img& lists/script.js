@@ -25,11 +25,12 @@ const config = {
         textAlign: "center",
         zIndex: "9999",
         opacity: "0",
-        transition: `opacity ${config.fadeOutDuration}ms ease, transform ${config.fadeOutDuration}ms ease`,
         animation: "glowPulse 2.5s infinite alternate",
         pointerEvents: "none"
     }
 };
+// Set after the literal: an object can't read its own fields while being built.
+config.styles.transition = `opacity ${config.fadeOutDuration}ms ease, transform ${config.fadeOutDuration}ms ease`;
 
 // Inject CSS for glowPulse animation
 const injectStyles = () => {
@@ -75,8 +76,8 @@ const typeText = (welcomeText, message, callback) => {
 // Handle audio playback with error handling
 const playAudio = async () => {
     try {
-        const audio = new Audio(sound.mp3);
-        audio.volume = sound.mp3;
+        const audio = new Audio(config.audioPath);
+        audio.volume = config.audioVolume;
         await audio.play();
     } catch (error) {
         console.warn("Audio playback failed:", error.message);
